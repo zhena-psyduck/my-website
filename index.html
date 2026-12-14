@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Kaira!</title>
+
+<style>
+
+/* GENERAL DESIGN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe4ec, #f8c8dc);
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 5;
+}
+
+/* TITLE */
+h1 {
+    color: #bd527c;
+    font-size: clamp(32px, 7vw, 50px);
+    margin-bottom: 12px;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    color: #94536d;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* CAKE */
+.cake {
+    font-size: 115px;
+    cursor: pointer;
+    display: inline-block;
+    margin: 15px;
+    animation: bounce 2s infinite;
+    transition: transform .3s;
+    user-select: none;
+}
+
+.cake:hover {
+    transform: scale(1.15);
+}
+
+.instruction {
+    color: #a44f72;
+    font-size: 15px;
+    animation: blink 1.5s infinite;
+}
+
+/* BIRTHDAY MESSAGE */
+.message {
+    display: none;
+    background: #fffafa;
+    padding: 25px;
+    border-radius: 18px;
+    margin: 20px auto;
+    max-width: 480px;
+    width: 100%;
+    color: #86506a;
+    line-height: 1.8;
+    box-shadow: 0 5px 20px #b65b7d30;
+    animation: showMessage 1s ease;
+    position: relative;
+    z-index: 10;
+}
+
+.message h2 {
+    color: #c44f7b;
+    margin-bottom: 12px;
+}
+
+.message p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.signature {
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* BALLOONS */
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    width: 38px;
+    height: 50px;
+    border-radius: 50%;
+    z-index: 3;
+    pointer-events: none;
+    animation: balloonUp 5s linear forwards;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    height: 35px;
+    width: 1px;
+    background: white;
+    left: 50%;
+    top: 49px;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    z-index: 8;
+    pointer-events: none;
+    animation: confettiDown 4s linear forwards;
+}
+
+/* FIREWORKS */
+.particle {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    z-index: 7;
+    pointer-events: none;
+    animation: fireworkBurst 1.2s ease-out forwards;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 23px;
+    z-index: 6;
+    pointer-events: none;
+    animation: heartUp 5s linear forwards;
+}
+
+/* ANIMATIONS */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px white;
+    }
+    to {
+        text-shadow: 0 0 20px white;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: .4;
+    }
+}
+
+@keyframes showMessage {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes balloonUp {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes confettiDown {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fireworkBurst {
+    to {
+        transform: translate(var(--x), var(--y)) scale(.2);
+        opacity: 0;
+    }
+}
+
+@keyframes heartUp {
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .cake {
+        font-size: 90px;
+    }
+
+    .message {
+        padding: 17px;
+    }
+
+    .message p {
+        font-size: 13px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday Kaira! ♡</h1>
+
+    <p class="subtitle">
+        Wishing you a day full of happiness and smiles.
+    </p>
+
+    <!-- CLICKABLE CAKE -->
+    <div class="cake" id="cake" onclick="celebrate()">
+        🎂
+    </div>
+
+    <p class="instruction" id="instruction">
+        ✨ Click the cake to open your surprise! ✨
+    </p>
+
+    <!-- BIRTHDAY MESSAGE -->
+    <div class="message" id="message">
+
+        <h2>To Kaira🌷</h2>
+
+        <p>
+            Happy Birthday!
+        </p>
+        
+        <p>
+            Hi!! you're 18 already. I just want to greet you a Happy Birthday
+        </p>
+
+        <p>
+            I hope your special day is filled with happiness,
+            laughter, and beautiful memories.
+        </p>
+
+        <p>
+            Even though things are different now,
+            I am still grateful for the memories we once shared.
+            I'm here to greet you not just an ex but also a friend who 
+            wish nothing but your happiness. I also want to apologize for the 
+            things that i have said when i was drunk, I'm really sorry kaira, but
+            thank you for the response because it made me realize that this time i should
+             be moving forward without looking back and take it all as a lesson.
+        </p>
+        
+        <p>
+            I want us to talk normally without being uncomfortable, na after all these years, 
+            after all the pain we suffered, we are finally healed. That's it i think ang mahaba 
+            masyado para sa birthday greetings HAHHAAHHAHAHAHAH.             
+        </p>
+        <p>
+            I sincerely wish you success, peace,
+            and happiness in everything you do.
+        </p>
+
+        <p>
+            May this new chapter bring you wonderful
+            opportunities and countless reasons to smile.
+        </p>
+
+        <p>
+            Enjoy your special day!
+        </p>
+
+        <strong>Happy Birthday once again! 💗</strong>
+
+        <div class="signature">
+            — Annalice
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// PREVENT REPEATED CLICKS
+let alreadyClicked = false;
+
+
+// MAIN CELEBRATION FUNCTION
+function celebrate() {
+
+    if (alreadyClicked) return;
+
+    alreadyClicked = true;
+
+    // SHOW THE MESSAGE
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("instruction").innerHTML =
+        "🎉 Happy Birthday! Enjoy your day! 🎉";
+
+    // STOP CAKE BOUNCING
+    document.getElementById("cake").style.animation = "none";
+
+    // START ALL EFFECTS
+    createBalloons();
+    createConfetti();
+    createFireworks();
+    createHearts();
+
+}
+
+
+// BALLOONS
+function createBalloons() {
+
+    let colors = [
+        "#ff6699",
+        "#a78bfa",
+        "#70c1ff",
+        "#ffd166",
+        "#8ed6b5",
+        "#ff91af"
+    ];
+
+    for (let i = 0; i < 40; i++) {
+
+        let balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 100 + "vw";
+
+        balloon.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        balloon.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(function() {
+            balloon.remove();
+        }, 7500);
+
+    }
+
+}
+
+
+// CONFETTI
+function createConfetti() {
+
+    let colors = [
+        "#ff4081",
+        "#ffcc33",
+        "#a78bfa",
+        "#70c1ff",
+        "#8ed6b5"
+    ];
+
+    for (let i = 0; i < 200; i++) {
+
+        let confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(function() {
+            confetti.remove();
+        }, 6000);
+
+    }
+
+}
+
+
+// FIREWORKS
+function createFireworks() {
+
+    let colors = [
+        "#ff4081",
+        "#ffcc33",
+        "#ffffff",
+        "#a78bfa",
+        "#70c1ff"
+    ];
+
+    let count = 0;
+
+    let interval = setInterval(function() {
+
+        let centerX = Math.random() * window.innerWidth;
+
+        let centerY = Math.random() *
+                      window.innerHeight * 0.6;
+
+        for (let i = 0; i < 35; i++) {
+
+            let particle = document.createElement("div");
+
+            particle.className = "particle";
+
+            let angle = (Math.PI * 2 * i) / 35;
+
+            let distance = 60 + Math.random() * 70;
+
+            particle.style.left = centerX + "px";
+
+            particle.style.top = centerY + "px";
+
+            particle.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            particle.style.setProperty(
+                "--x",
+                Math.cos(angle) * distance + "px"
+            );
+
+            particle.style.setProperty(
+                "--y",
+                Math.sin(angle) * distance + "px"
+            );
+
+            document.body.appendChild(particle);
+
+            setTimeout(function() {
+                particle.remove();
+            }, 1300);
+
+        }
+
+        count++;
+
+        if (count >= 15) {
+            clearInterval(interval);
+        }
+
+    }, 400);
+
+}
+
+
+// FLOATING HEARTS
+function createHearts() {
+
+    let count = 0;
+
+    let interval = setInterval(function() {
+
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 5500);
+
+        count++;
+
+        if (count >= 30) {
+            clearInterval(interval);
+        }
+
+    }, 250);
+
+}
+
+</script>
+
+</body>
+</html>
